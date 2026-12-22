@@ -1,4 +1,10 @@
-# Getting Started with Create React App
+# Strict DSA Instructor
+
+**Live demo:** [strict-dsa-instructor.vercel.app](https://strict-dsa-instructor.vercel.app/)
+
+AI-powered Data Structures and Algorithms learning assistant built with React, FastAPI, and Google Gemini, deployed as a single Vercel project.
+
+## Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
