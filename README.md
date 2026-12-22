@@ -68,3 +68,9 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Single-project Vercel deployment
+
+Import this repository in Vercel with its root directory set to the repository root. The root `vercel.json` uses Vercel Services to build the React frontend and FastAPI backend together under one domain. Set `GEMINI_API_KEY` in the project's environment variables (do not commit it). Deploy, then open `/health` and the homepage and send a DSA question to verify the live API.
+
+For separate local frontend/backend processes, set `REACT_APP_API_URL=http://127.0.0.1:8000` in `frontend/.env.local` and `GEMINI_API_KEY` in `backend/.env`. Alternatively, run `vercel dev --local` from the root to test the shared routing.

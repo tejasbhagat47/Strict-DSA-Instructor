@@ -21,8 +21,11 @@ app.add_middleware(
 )
 
 # 3. Initialize Client
-api_key = os.getenv("GEMINI_API_KEY")
-client = genai.Client(api_key=api_key)
+def get_client():
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is not configured")
+    return genai.Client(api_key=api_key)
 
 # 4. Strict DSA System Instructions
 system_instruction = """You are a strict Data Structures and Algorithms (DSA) instructor.
@@ -45,6 +48,10 @@ i just gave you an example of a rude reply, you can be more rude and creative in
 class ChatRequest(BaseModel):
     message: str
 
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
+
 @app.post("/chat")
 async def chat(request: ChatRequest):
     try:
@@ -65,7 +72,7 @@ async def chat(request: ChatRequest):
             ]
         )
 
-        response = client.models.generate_content(
+        response = get_client().models.generate_content(
             model=model_id,
             contents=request.message,
             config=config,
@@ -77,7 +84,7 @@ async def chat(request: ChatRequest):
     except Exception as e:
         print("!!! ERROR !!!")
         traceback.print_exc()
-        return {"reply": f"The instructor is too angry to talk. (Error: {str(e)})"}
+        return {"reply": "The instructor is temporarily unavailable. Try again later."}
 
 if __name__ == "__main__":
     import uvicorn
