@@ -72,11 +72,13 @@ async def chat(request: ChatRequest):
             ]
         )
 
-        response = get_client().models.generate_content(
-            model=model_id,
-            contents=request.message,
-            config=config,
-        )
+        # Keep the SDK client alive until the request finishes, then close it.
+        with get_client() as client:
+            response = client.models.generate_content(
+                model=model_id,
+                contents=request.message,
+                config=config,
+            )
 
         print(f"Instructor: {response.text}")
         return {"reply": response.text}
