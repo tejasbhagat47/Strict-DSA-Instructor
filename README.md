@@ -1,82 +1,131 @@
 # Strict DSA Instructor
 
-**Live demo:** [strict-dsa-instructor.vercel.app](https://strict-dsa-instructor.vercel.app/)
+> Algorithms or Nothing.
 
-AI-powered Data Structures and Algorithms learning assistant built with React, FastAPI, and Google Gemini, deployed as a single Vercel project.
+Strict DSA Instructor is an AI-powered learning assistant designed to help users understand Data Structures and Algorithms (DSA). It provides focused explanations through a conversational interface powered by Google Gemini.
 
-## Getting Started with Create React App
+**Live Demo:** [strict-dsa-instructor.vercel.app](https://strict-dsa-instructor.vercel.app/)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Features
 
-## Available Scripts
+- Interactive AI chat for DSA questions.
+- Explanations of data structures, algorithms, and problem-solving concepts.
+- A strict, DSA-focused instructor persona.
+- Responsive dark-themed interface.
+- FastAPI REST API with interactive API documentation and a health endpoint.
+- Single-domain deployment of the frontend and backend on Vercel.
 
-In the project directory, you can run:
+## Tech Stack
 
-### `npm start`
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, Tailwind CSS, Lucide React |
+| Backend | Python, FastAPI, Uvicorn |
+| AI | Google Gemini API, Google Gen AI SDK |
+| Deployment | Vercel Services |
+| Additional infrastructure | Docker, Kubernetes |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Project Structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```text
+Strict-DSA-Instructor/
+├── backend/          # FastAPI application and Python dependencies
+├── frontend/         # React application and static assets
+├── k8s/              # Kubernetes deployment manifests
+├── vercel.json       # Single-project Vercel service configuration
+└── README.md
+```
 
-### `npm test`
+## Local Setup
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Prerequisites: Git, Python 3.12+, Node.js, npm, and a Google Gemini API key.
 
-### `npm run build`
+### 1. Clone the Repository
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```powershell
+git clone https://github.com/tejasbhagat47/Strict-DSA-Instructor.git
+cd Strict-DSA-Instructor
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Downloads the source code and opens the project directory.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 2. Start the Backend
 
-### `npm run eject`
+Open a terminal in the repository root.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```powershell
+cd backend
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Creates a virtual environment and installs the Python dependencies.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Create a file named `.env` inside `backend/`:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
 
-## Learn More
+Keep this key private. Never commit the real key to GitHub.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```powershell
+.\venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Starts the FastAPI server at [http://127.0.0.1:8000](http://127.0.0.1:8000). On macOS/Linux, use `venv/bin/python` instead of `.\venv\Scripts\python.exe`.
 
-### Code Splitting
+### 3. Start the Frontend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Open another terminal in the repository root.
 
-### Analyzing the Bundle Size
+```powershell
+cd frontend
+npm ci
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Installs the frontend dependencies using the lock file.
 
-### Making a Progressive Web App
+Create a file named `.env.local` inside `frontend/`:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```env
+REACT_APP_API_URL=http://127.0.0.1:8000
+```
 
-### Advanced Configuration
+```powershell
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Starts the React development server at [http://localhost:3000](http://localhost:3000).
 
-### Deployment
+## API Endpoints
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/health` | Checks whether the API is running |
+| POST | `/chat` | Sends a DSA question to Gemini and returns an AI reply |
+| GET | `/docs` | Opens the interactive FastAPI documentation |
 
-### `npm run build` fails to minify
+Example request body for `POST /chat`:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```json
+{
+  "message": "Explain binary search."
+}
+```
 
-## Single-project Vercel deployment
+## Deployment on Vercel
 
-Import this repository in Vercel with its root directory set to the repository root. The root `vercel.json` uses Vercel Services to build the React frontend and FastAPI backend together under one domain. Set `GEMINI_API_KEY` in the project's environment variables (do not commit it). Deploy, then open `/health` and the homepage and send a DSA question to verify the live API.
+The application uses Vercel Services to deploy React and FastAPI in a single project under one domain. The root `vercel.json` defines the services and routes API requests to the backend.
 
-For separate local frontend/backend processes, set `REACT_APP_API_URL=http://127.0.0.1:8000` in `frontend/.env.local` and `GEMINI_API_KEY` in `backend/.env`. Alternatively, run `vercel dev --local` from the root to test the shared routing.
+1. Import the GitHub repository into Vercel.
+2. Keep the root directory set to the repository root (`./`).
+3. Select the **Services** application preset.
+4. Add `GEMINI_API_KEY` as a server-side environment variable.
+5. Deploy and test the live chat.
+
+The deployed backend health endpoint is [strict-dsa-instructor.vercel.app/health](https://strict-dsa-instructor.vercel.app/health).
+
+## Author
+
+[Tejas Bhagat](https://github.com/tejasbhagat47)
